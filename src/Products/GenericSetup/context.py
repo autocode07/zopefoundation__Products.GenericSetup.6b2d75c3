@@ -633,19 +633,6 @@ class SnapshotImportContext(BaseContext):
             return DateTime(mtime)
 
     @security.protected(ManagePortal)
-    def isDirectory(self, path):
-        """ See IImportContext.
-        """
-        try:
-            snapshot = self._getSnapshotFolder()
-            object = snapshot.restrictedTraverse(str(path))
-        except (AttributeError, KeyError):
-            return None
-        else:
-            folderish = getattr(object, 'isPrincipiaFolderish', False)
-            return bool(folderish)
-
-    @security.protected(ManagePortal)
     def listDirectory(self, path, skip=(), skip_suffixes=()):
         """ See IImportContext.
         """
