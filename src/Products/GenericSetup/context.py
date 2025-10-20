@@ -212,9 +212,6 @@ class DirectoryImportContext(BaseContext):
         """
         result = None
         file = self.openDataFile(filename, subdir)
-        if file is not None:
-            result = file.read()
-            file.close()
         return result
 
     @security.protected(ManagePortal)
