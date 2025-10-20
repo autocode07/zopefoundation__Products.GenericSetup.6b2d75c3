@@ -30,7 +30,7 @@ class _extra:
     pass
 
 
-class ZCatalogXMLAdapter(XMLAdapterBase, ObjectManagerHelpers,
+class ZCatalogXMLAdapter(ObjectManagerHelpers,
                          PropertyManagerHelpers):
 
     """XML im- and exporter for ZCatalog.
