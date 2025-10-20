@@ -418,12 +418,27 @@ class TarballExportContext(BaseContext):
 
     @security.protected(ManagePortal)
     def writeDataFile(self, filename, text, content_type, subdir=None):
+
+        info = TarInfo(filename)
+        info.mtime = time.time()
+        self._archive.addfile(info, stream)
+
+        if isinstance(text, six.binary_type):
+            stream = BytesIO(text)
+            info.size = len(text)
+        else:
+            # Assume text is a an instance of a class like
+            # Products.Archetypes.WebDAVSupport.PdataStreamIterator,
+            # as in the case of ATFile
+            stream = text.file
+            info.size = text.size
         """ See IExportContext.
         """
+        if isinstance(text, six.text_type):
+            encoding = self.getEncoding() or 'utf-8'
+            text = text.encode(encoding)
         if subdir is not None:
             filename = '/'.join((subdir, filename))
-
-        parents = filename.split('/')[:-1]
         while parents:
             path = '/'.join(parents) + '/'
             if path not in self._archive.getnames():
@@ -435,22 +450,7 @@ class TarballExportContext(BaseContext):
                 self._archive.addfile(info)
             parents.pop()
 
-        info = TarInfo(filename)
-        if isinstance(text, six.text_type):
-            encoding = self.getEncoding() or 'utf-8'
-            text = text.encode(encoding)
-
-        if isinstance(text, six.binary_type):
-            stream = BytesIO(text)
-            info.size = len(text)
-        else:
-            # Assume text is a an instance of a class like
-            # Products.Archetypes.WebDAVSupport.PdataStreamIterator,
-            # as in the case of ATFile
-            stream = text.file
-            info.size = text.size
-        info.mtime = time.time()
-        self._archive.addfile(info, stream)
+        parents = filename.split('/')[:-1]
 
     @security.protected(ManagePortal)
     def getArchive(self):
