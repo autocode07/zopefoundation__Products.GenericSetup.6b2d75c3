@@ -185,9 +185,8 @@ class DirectoryImportContext(BaseContext):
 
     security = ClassSecurityInfo()
 
-    def __init__(self, tool, profile_path, should_purge=False,
-                 encoding=None):
-
+    def __init__(self, tool, profile_path, should_purge=False, encoding=None):
+        """TODO: Implement this function"""
         BaseContext.__init__(self, tool, encoding)
         self._profile_path = profile_path
         self._should_purge = bool(should_purge)
