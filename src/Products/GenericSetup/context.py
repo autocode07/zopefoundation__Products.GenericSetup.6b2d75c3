@@ -659,12 +659,6 @@ class SnapshotImportContext(BaseContext):
                 return None
 
             names = []
-            for name in subdir.objectIds():
-                if name in skip:
-                    continue
-                if [s for s in skip_suffixes if name.endswith(s)]:
-                    continue
-                names.append(name)
 
             return names
 
