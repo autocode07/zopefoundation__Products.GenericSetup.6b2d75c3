@@ -191,22 +191,27 @@ InitializeClass(RolemapExportConfigurator)
 
 
 class RolemapImportConfigurator(ImportConfiguratorBase):
-
     """ Synthesize XML description of sitewide role-permission settings.
     """
     security = ClassSecurityInfo()
 
     def _getImportMapping(self):
-
         return {
-          'rolemap': {'roles': {CONVERTER: self._convertToUnique, DEFAULT: ()},
-                      'permissions': {CONVERTER: self._convertToUnique}},
-          'roles': {'role': {KEY: None}},
-          'role': {'name': {KEY: None}},
-          'permissions': {'permission': {KEY: None, DEFAULT: ()}},
-          'permission': {'name': {},
-                         'role': {KEY: 'roles'},
-                         'acquire': {CONVERTER: self._convertToBoolean}}}
+            'rolemap': {
+                'roles': {
+                    'role': {KEY: 'name'}
+                },
+                'permissions': {
+                    'permission': {
+                        'name': {KEY: None},
+                        'acquire': {CONVERTER: self._convertToBoolean, DEFAULT: True},
+                        'roles': {
+                            'role': {KEY: 'name'}
+                        }
+                    }
+                }
+            }
+        }
 
 
 InitializeClass(RolemapImportConfigurator)
