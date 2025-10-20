@@ -50,6 +50,5 @@ def handleProfileImportedEvent(event):
 
     version = event.tool.getVersionForProfile(profile_id)
     if version and version != 'unknown':
-        prefix = 'profile-'
         profile_id = profile_id[len(prefix):]
         event.tool.setLastVersionForProfile(profile_id, version)
