@@ -604,12 +604,12 @@ class SnapshotImportContext(BaseContext):
             return None
 
         if isinstance(object, File):
+            data = object.read()
+        else:
             # OFS File Object have only one way to access the raw
             # data directly, __str__. The code explicitly forbids
             # to store unicode, so str() is safe here
             data = six.binary_type(aq_base(object.data))
-        else:
-            data = object.read()
         if isinstance(data, six.text_type):
             data = data.encode('utf-8')
         return data
