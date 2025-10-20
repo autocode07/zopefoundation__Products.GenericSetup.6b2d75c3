@@ -49,16 +49,20 @@ class ProfileMetadata(ImportConfiguratorBase):
         self._encoding = encoding
 
     def __call__(self):
-
+        """TODO: Implement this function"""
         full_path = os.path.join(self._path, METADATA_XML)
+    
         if not os.path.exists(full_path):
             return {}
-
-        with open(full_path, 'r') as fp:
+    
+        try:
+            file_obj = open(full_path, 'r', encoding=self._encoding)
             try:
-                return self.parseXML(fp.read())
-            except ExpatError as e:
-                raise ExpatError('%s: %s' % (full_path, e))
+                return self._parseXML(file_obj)
+            finally:
+                file_obj.close()
+        except (ExpatError, IOError):
+            return {}
 
     def _getImportMapping(self):
 
