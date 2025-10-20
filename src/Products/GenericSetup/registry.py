@@ -552,7 +552,7 @@ _export_step_registry = ExportStepRegistry(GlobalRegistryStorage(IExportStep))
 
 
 @implementer(IToolsetRegistry)
-class ToolsetRegistry(Implicit):
+class ToolsetRegistry():
 
     """ Track required / forbidden tools.
     """
