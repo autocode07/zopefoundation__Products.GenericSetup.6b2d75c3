@@ -349,7 +349,26 @@ class BaseStepRegistry(Implicit):
         parser = self.RegistryParser(encoding)
         parseString(text, parser)
 
-        return parser._parsed
+        for step_info in parser._parsed:
+            if hasattr(self, 'registerStep'):
+                # For ImportStepRegistry
+                if 'dependencies' in step_info:
+                    self.registerStep(
+                        step_info['id'],
+                        version=step_info.get('version'),
+                        handler=step_info['handler'],
+                        dependencies=step_info.get('dependencies', ()),
+                        title=step_info.get('title'),
+                        description=step_info.get('description', '')
+                    )
+                # For ExportStepRegistry
+                else:
+                    self.registerStep(
+                        step_info['id'],
+                        handler=step_info['handler'],
+                        title=step_info.get('title'),
+                        description=step_info.get('description', '')
+                    )
 
 
 InitializeClass(BaseStepRegistry)
