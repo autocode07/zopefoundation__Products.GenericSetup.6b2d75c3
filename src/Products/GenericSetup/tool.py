@@ -87,23 +87,16 @@ def exportStepRegistries(context):
     """ Built-in handler for exporting import / export step registries.
     """
     setup_tool = context.getSetupTool()
-    logger = context.getLogger('registries')
-
-    import_step_registry = setup_tool.getImportStepRegistry()
-    if len(import_step_registry.listSteps()) > 0:
-        import_steps_xml = import_step_registry.generateXML().encode('utf-8')
-        context.writeDataFile('import_steps.xml', import_steps_xml, 'text/xml')
-        logger.info('Local import steps exported.')
-    else:
-        logger.debug('No local import steps.')
-
-    export_step_registry = setup_tool.getExportStepRegistry()
-    if len(export_step_registry.listSteps()) > 0:
-        export_steps_xml = export_step_registry.generateXML().encode('utf-8')
-        context.writeDataFile('export_steps.xml', export_steps_xml, 'text/xml')
-        logger.info('Local export steps exported.')
-    else:
-        logger.debug('No local export steps.')
+    
+    # Export import steps registry
+    import_registry = setup_tool.getImportStepRegistry()
+    import_xml = import_registry.generateXML().encode('utf-8')
+    context.writeDataFile(IMPORT_STEPS_XML, import_xml, 'text/xml')
+    
+    # Export export steps registry
+    export_registry = setup_tool.getExportStepRegistry()
+    export_xml = export_registry.generateXML().encode('utf-8')
+    context.writeDataFile(EXPORT_STEPS_XML, export_xml, 'text/xml')
 
 
 def importToolset(context):
