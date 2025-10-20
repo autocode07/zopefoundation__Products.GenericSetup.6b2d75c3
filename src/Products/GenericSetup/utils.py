@@ -182,11 +182,6 @@ class ImportConfiguratorBase(Implicit):
     security = ClassSecurityInfo()
     security.setDefaultAccess('allow')
 
-    def __init__(self, site, encoding='utf-8'):
-
-        self._site = site
-        self._encoding = encoding if six.PY2 else None
-
     @security.protected(ManagePortal)
     def parseXML(self, xml):
         """ Pseudo API.
